@@ -10,11 +10,17 @@ Students design, build, and evaluate a full document-AI pipeline — character d
 - **Resources:** lab GPUs and the datasets used in the source paper — the NomNaOCR corpus (2,953 pages), TUAT-Nakagawa detection annotations, MTHv2 pretraining set, and the CHISE/cjkvi-ids dictionary
 - **Learning objectives:** by Week 15, teams can fine-tune an object detector for character-level localization; train a sequence model to predict compositional (IDS) character representations; implement a dynamic-programming alignment algorithm that recovers box-to-character correspondence with a graded confidence score; run an iterative confidence-weighted self-training loop; and evaluate results against a baseline using CER and precision/recall metrics
 
-## Starter Kit and Lab Philosophy
+## Lab and Project Philosophy
 
-Students get a **stripped-down starter kit** derived from [nom-ocr-inference](https://github.com/ntcuong2103/nom-ocr-inference/tree/claude-edit) and its companion `nom-ids` package. The surrounding plumbing (config, CLI, I/O, data loading, the pretrained detector/recognizer checkpoints) is given, but the functions that embody the paper's actual contributions — the IDS-level alignment, the confidence-weighted training, the modified CER, the noise-robustness test — ship as stubs (docstring + `raise NotImplementedError`).
+This repository contains the instructor-maintained lab handouts, notebooks, fixtures,
+and shared teaching utilities. Each week begins with a small, hand-checkable example
+before scaling to real pages or the GPU cluster. Generated lab artifacts are kept in a
+persistent team workspace and reused by later labs.
 
-Every stub comes with a tiny, hand-checkable synthetic example so a team can validate its own implementation cheaply before running it on real pages or the GPU cluster. The instructor's own working implementation stays private, used only to generate expected outputs for these toy examples and for grading.
+Teams develop the assessed pipeline in their own repository rather than inside this
+lab repository. Teams choose when to create that repository and may follow the
+[optional project contract](docs/PROJECT-CONTRACT.md). The lab and project repositories
+remain separate so that lab updates do not overwrite or prescribe student work.
 
 ## Lecture Format (4 AHs per week)
 
@@ -31,19 +37,27 @@ Notes:
 - **Week 8 (Midterm)** and **Week 15 (Final)** replace this format with team presentations (see [Assessment](#assessment-two-presentations)).
 - The review in Part 1 is of the *previous* week's tasks, so each week's deliverable is presented at the start of the next session.
 
+## Week 1 — Start Here
+
+Complete the Week 1 onboarding before beginning the later labs:
+
+1. Follow the [Week 1 orientation lab](labs/week-01-orientation/) to verify your team workspaces and access to the shared NomNaOCR benchmark.
+2. Follow the [Slurm Quick Guide](https://github.com/ntcuong2103/project-ws2026/blob/main/SLURM-QUICK-GUIDE.md) to verify GPU access.
+3. Read the repository's [AI workspace rules](AGENTS.md) before using a coding agent.
+
 ## Tentative 15-Week Schedule
 
-The table gives the overview; the per-week details (reading, starter kit, tasks) are in [Weekly Task Details](#weekly-task-details). Each week has a **lab tutorial folder** linked in the *Lab* column.
+The table gives the overview; the per-week details (reading, provided materials, tasks) are in [Weekly Task Details](#weekly-task-details). Each week has a **lab tutorial folder** linked in the *Lab* column.
 
 | Week | Phase | Topic & In-Class Focus | Lab / Studio Work | Deliverable | Lab |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Orientation | Course kickoff; journal-club read of the source paper; intro to Hán-Nôm OCR and IDS decomposition; team formation | Clone starter repo + `nom-ids`; verify GPU and 5-page sample access | Teams formed; environment verified; one sample page loaded and printed | [labs/week-01-orientation](labs/week-01-orientation/) |
-| 2 | Foundations | Object detection for character localization; DP sequence-alignment primer; weak supervision / pseudo-labeling concepts | Browse the whole dataset's images/labels; skim NW/edit-distance primer; draft project charter | Project charter; each team working with the whole dataset | [labs/week-02-foundations](labs/week-02-foundations/) |
-| 3 | Detection I | YOLOv11n architecture; annotation format; transfer learning from MTHv2 pretraining | Run given YOLO script on small MTHv2 sample; scale to full MTHv2; detect + visualize on NomNaOCR | Trained YOLO detector + detection output and visualizations on the whole NomNaOCR dataset | [labs/week-03-detection-1](labs/week-03-detection-1/) |
-| 4 | Detection II | Detection metrics (Precision/Recall/mAP@50); detector error modes (merges, splits, spurious/missed boxes) | Fine-tune MTHv2-pretrained YOLO on TUAT-Nakagawa; evaluate with ultralytics; tag errors | Fine-tuned detector + metrics report + error-analysis gallery | [labs/week-04-detection-2](labs/week-04-detection-2/) |
-| 5 | Recognition I | Ideographic Description Sequences (IDS); CHISE/cjkvi-ids dictionary; compositional character representation | Implement text→IDS mapping; validate on 5-char example; report vocabulary coverage; prepare crops | IDS decomposition utility + recognizer training set | [labs/week-05-recognition-1](labs/week-05-recognition-1/) |
-| 6 | Recognition II | Encoder–decoder / attention-based recognizers (BTTR-style); greedy decoding | Implement greedy decoding from logits; validate on synthetic fixtures; run on real boxes with given checkpoint | Greedy-decode implementation + raw inference output | [labs/week-06-recognition-2](labs/week-06-recognition-2/) |
-| 7 | Recognition III | Deduplication for speed; IDS→Unicode composition; midterm prep | Implement dedup + IDS→Unicode; full decode on the whole dataset; combined detection+recognition demo | Decoding module + combined demo + midterm slide draft | [labs/week-07-recognition-3](labs/week-07-recognition-3/) |
+| 1 | Orientation | Course kickoff; journal-club read of the source paper; intro to Hán-Nôm OCR and IDS decomposition; team formation | Verify access; prepare five image/line-label/detection-label triplets; visualize line polygons and character boxes | Teams formed; environment verified; five sample triplets inspected and visualized | [labs/week-01-orientation](labs/week-01-orientation/) |
+| 2 | Foundations | Two-paper problem formulation; NomNaOCR readiness; character-level edit distance | Explain how line supervision and detector output become pseudo ground truth; audit pairing/labels and five sample triplets; analyze OCR-style transcription errors | Executed readiness/edit-distance notebook with problem statement and pseudo-ground-truth pipeline explanation | [labs/week-02-foundations](labs/week-02-foundations/) |
+| 3 | Detection I | YOLO dataset structure, single-class character detection, and metrics | Organize a raw 18/2/4 MTH1200 practice sample; verify box conversion; train on MTH1200; calculate IoU; compare COCO and trained checkpoints on MTH1000 | Validated practice data, MTH checkpoint, student-authored Slurm artifacts, and interpreted before/after metrics | [Week 3 lab](labs/week-03-detection-1/) |
+| 4 | Detection II | Nôm adaptation and external evaluation | Inspect Nakagawa class collapse; fine-tune the Week 3 checkpoint; compare both checkpoints on external NomNaOCR data | Fine-tuned checkpoint, student-authored jobs, Nakagawa test metrics, NomNaOCR comparison, and prediction handoff | [Week 4 lab](labs/week-04-detection-2/) |
+| 5 | Recognition I | IDS operators, direct/expanded decompositions, and recognizer token vocabulary | Validate Chinese examples; analyze one Nôm page; verify with zi.tools; export unlabeled detector crops | IDS converter, page coverage report, manual checks, and inference crops | [labs/week-05-recognition-1](labs/week-05-recognition-1/) |
+| 6 | Recognition II | Recognizer logits, token vocabulary, and forward passes | Inspect synthetic, Chinese, Nôm, and real-box logits using the given checkpoint | Executed logits notebook + one-page top-token report | [labs/week-06-recognition-2](labs/week-06-recognition-2/) |
+| 7 | Recognition III | Autoregressive greedy decoding, deduplication, IDS→Unicode composition | Implement the decoder from next-token logits; run the full detector→recognizer pipeline; prepare midterm slides | Decoder tests + full per-box output + combined demo | [labs/week-07-recognition-3](labs/week-07-recognition-3/) |
 | 8 | Midterm | Midterm presentations: detection + recognition results, error analysis, alignment-stage plan | Team presentations (\~15 min + Q&A) | **Midterm presentation (graded)** | [labs/week-08-midterm](labs/week-08-midterm/) |
 | 9 | Alignment I | Box-to-line assignment; formalizing correspondence recovery | Implement center-in-rectangle box-to-line test and grouping/sorting; validate on 2 synthetic pages | Box-to-line assignment module, validated then run on real data | [labs/week-09-alignment-1](labs/week-09-alignment-1/) |
 | 10 | Alignment II | Two-level IDS-level DP alignment — the paper's Algorithm 1 | Implement outer DP + backtracking with inner IDS edit distance; verify against hand-computed toy example | DP alignment implementation verified on a toy example | [labs/week-10-alignment-2](labs/week-10-alignment-2/) |
@@ -81,124 +95,134 @@ Each week has its own folder under [`labs/`](labs/) holding that week's lab tuto
 
 **Topic:** Course kickoff; journal-club read of the source paper; intro to Hán-Nôm OCR and IDS decomposition; team formation.
 **Reading:** Nguyen et al., "Confidence-Weighted Annotation of Historical Nôm Documents via IDS-Level Sequence Alignment," *PRL* (2026) — read in full.
-**Starter kit (given):** empty project scaffold — `config.py`, folder layout, a 5-page sample of images + line labels, and the IDS dictionary/vocab files. No pipeline code yet.
+**Provided lab materials:** workspace rules, a reusable sample-data utility, and a notebook for inspecting five NomNaOCR image/line-label/detection-label triplets.
 **Lab:** [labs/week-01-orientation](labs/week-01-orientation/)
 
 **Tasks:**
 
-- [ ] Clone the starter repo and `nom-ids` (release branch); `uv sync`
-- [ ] Verify GPU access and read/write access to the 5-page sample
-- [ ] Read `Readme.md`/`CLAUDE.md` and the paper's abstract + Figure 1; come ready to discuss
+- [ ] Verify server workspace and shared-data access
+- [ ] Clone this lab repository under `/home/projectgX`; run `uv sync`
+- [ ] Create `/data/projectgX/lab-exercise`; prepare its persistent sample using the provided CPU-only `sbatch` job
+- [ ] Inspect the Slurm job and its resource request
+- [ ] Visualize line polygons and character-position boxes on all five sample pages from a short CPU-only interactive allocation
+- [ ] Read this repository's `AGENTS.md`
+- [ ] Read the paper's abstract + Figure 1; come ready to discuss
 - [ ] Form teams of 3–4 and submit the team roster
 
-**Deliverable:** Teams formed; environment verified; one sample page loaded and printed successfully.
+**Deliverable:** Teams formed; environment and Slurm verified; five local sample triplets loaded with both annotation levels and visualized successfully.
 
 ### Week 2 — Foundations
 
-**Topic:** Object detection for character localization; DP sequence-alignment primer; weak supervision/pseudo-labeling concepts.
-**Reading:** Dang et al., "NomNaOCR: The First Dataset for OCR on Han-Nom Script," RIVF (2022).
-**Starter kit (given):** full dataset access for the whole NomNaOCR dataset; a blank project-charter template.
+**Topic:** Problem formulation from the dataset and automated-annotation papers; NomNaOCR EDA; character-level edit distance and normalized similarity.
+**Reading:** Dang et al., "NomNaOCR: The First Dataset for Optical Character Recognition on Han-Nom Script," RIVF (2022); Nguyen et al., "Automated Character-Level Annotation for Historical Nom Documents via an Iterative Self-updating Radical-Based Recognizer," ICDAR (2026).
+**Starter kit (given):** full read-only NomNaOCR access, the persistent five-triplet Week 1 sample, and a guided EDA/edit-distance notebook.
 **Lab:** [labs/week-02-foundations](labs/week-02-foundations/)
 
 **Tasks:**
 
-- [ ] Browse the full images/line-labels for the whole NomNaOCR dataset
-- [ ] Skim a Needleman–Wunsch/edit-distance primer and one weak-supervision reference
-- [ ] Team assigned one document folder/volume (from the paper's Table 4 list)
-- [ ] Submit a one-page project charter (goals, roles, risks)
+- [ ] Compare the two papers; explain the missing character-level supervision, why it is needed, and what paper result the team will reproduce
+- [ ] Explain how character-position detection, box-to-line ordering, recognition/alignment, and confidence filtering convert line transcriptions into character-level pseudo ground truth
+- [ ] Audit triplet pairing and label validity; explain the downstream failure prevented by each check
+- [ ] Audit page quality, layout, reading order, line labels, and pretrained-detector reference boxes on all five Week 1 pages
+- [ ] Implement four edit distances and use OCR-style errors on a matching reference/hypothesis transcription pair to interpret them
 
-**Deliverable:** Project charter; team ready to work with the whole dataset.
+**Deliverable:** Executed readiness/edit-distance notebook with an evidence-based problem statement, reproduction target, and explanation of the line-level-to-character-level pseudo-ground-truth pipeline.
 
 ### Week 3 — Detection I
 
-**Topic:** YOLOv11n architecture; annotation format; transfer learning from MTHv2 pretraining.
+**Topic:** YOLOv11n single-class character detection, dataset organization, and transfer learning.
 **Reading:** Khanam & Hussain, "YOLOv11: An Overview of the Key Architectural Enhancements" (2024); Ma et al., ICFHR (2020).
-**Starter kit (given):** YOLO training script, small number of samples from MTHv2, YOLO detection, visualization script.
-**You implement:** YOLO training script for full samples of MTHv2, run detection and visualize on NomNaOCR.
-**Lab:** [labs/week-03-detection-1](labs/week-03-detection-1/)
+**Starter kit (given):** deterministic raw-sample staging and label conversion/validation helpers.
+**You implement:** organize the small dataset, verify box conversion, write MTH1200 training/evaluation jobs, and interpret MTH1000 metrics.
+**Lab:** [Week 3 lab](labs/week-03-detection-1/)
 
 **Tasks:**
 
-- [ ] Run the given YOLO training script on the small MTHv2 sample; confirm the training loop runs end-to-end
-- [ ] Scale training up to the full set of MTHv2 samples
-- [ ] Run the trained detector on the whole NomNaOCR dataset
-- [ ] Visualize detections with the given visualization script and review a few pages
+- [ ] Organize the staged 24-page MTH1200 sample into 18 training, 2 validation, and 4 practice-test pages
+- [ ] Convert one pixel box by hand, convert the remaining raw labels, and pass the dataset validator
+- [ ] Inspect the shared 90/10 MTH1200 train/validation and full MTH1000 test view
+- [ ] Write and submit MTH1200 training and evaluation jobs with `sbatch`; inspect local Ultralytics artifacts
+- [ ] Calculate IoU by hand; explain precision, recall, mAP50, and mAP50–95 before comparing untouched COCO weights with the selected MTH checkpoint on MTH1000
 
-**Deliverable:** Trained YOLO detector (validated first on the small MTHv2 sample, then trained at full scale) + detection output and visualizations on the whole NomNaOCR dataset.
+**Deliverable:** validated practice structure, MTH1200-trained detector with `best.pt` and `last.pt`, Slurm artifacts, and an interpreted MTH1000 before/after comparison.
 
 ### Week 4 — Detection II
 
-**Topic:** Detection metrics; detector error modes (merges, splits, spurious/missed boxes).
-**Starter kit (given):** Precision/Recall/mAP@50 using ultralytics.
-**You implement:** fine-tuning the pretrained MTHv2 detector on the NakagawaLab dataset, then check the metrics after training.
-**Lab:** [labs/week-04-detection-2](labs/week-04-detection-2/)
+**Topic:** Domain adaptation, external evaluation, and detector error modes.
+**Starter kit (given):** Nakagawa and NomNaOCR preparation helpers.
+**You implement:** verify Nakagawa's single-class conversion, write fine-tuning/evaluation jobs, and compare both checkpoints on NomNaOCR.
+**Lab:** [Week 4 lab](labs/week-04-detection-2/)
 
 **Tasks:**
 
-- [ ] Fine-tune the MTHv2-pretrained YOLO detector on the TUAT-Nakagawa (NakagawaLab) dataset
-- [ ] Compute Precision/Recall/mAP@50 with ultralytics' built-in evaluation after training
-- [ ] Visualize detections on 5–10 pages using your Week 3 visualization script
-- [ ] Tag at least 10 detector errors by type (merge/split/spurious/missed); write a half-page error-analysis note
+- [ ] Write jobs to fine-tune the Week 3 detector on TUAT-Nakagawa and report held-out test metrics
+- [ ] Prepare the supplied NomNaOCR archive as one external test set
+- [ ] Evaluate the MTH and Nakagawa checkpoints on identical NomNaOCR data
+- [ ] Interpret precision, recall, and localization changes without treating the paper numbers as a reproduction target
 
-**Deliverable:** Fine-tuned detector + ultralytics metrics report + error-analysis gallery.
+**Deliverable:** Nakagawa-fine-tuned detector, student-authored Slurm artifacts, Nakagawa test metrics, NomNaOCR before/after comparison, and the detector prediction handoff.
 
 ### Week 5 — Recognition I
 
-**Topic:** Ideographic Description Sequences (IDS); CHISE/cjkvi-ids dictionary; compositional character representation.
-**Reading:** Zhang, Du & Dai, "Radical analysis network..." (2020); Morioka, "CHISE" (2008).
-**Starter kit (given):** the character→IDS dictionary and vocabulary files only — no decomposition code.
-**You implement:** a function mapping ground-truth line text to IDS strings, character by character.
-**Small experiment:** test on a hand-picked 5-character line where you know the expected IDS strings by dictionary lookup, before running over the whole dataset.
+**Topic:** IDS operators, direct versus recursively expanded decompositions, and text-level tokenization for Nôm recognition.
+**Reading:** Morioka, "CHISE" (2008); Zhang et al., "Radical analysis network for zero-shot learning in printed Chinese character recognition" (2018).
+**Starter kit (given):** pinned and checksum-verified `nom-ids` model resources, CJKVI source data, a runnable reference converter, and an unlabeled crop exporter.
+**You implement:** an equivalent character-by-character text→IDS converter in the team repository, then audit the full read-only NomNaOCR corpus.
+**Small experiment:** reproduce the exact expanded IDS for `休好字明林`, compare direct and expanded forms, and manually verify five Nôm characters with zi.tools.
 **Lab:** [labs/week-05-recognition-1](labs/week-05-recognition-1/)
 
 **Tasks:**
 
-- [ ] Implement the text→IDS mapping function
-- [ ] Validate it on the 5-character hand-picked example
-- [ ] Run it over the whole dataset; report vocabulary coverage %
-- [ ] Prepare the cropped character-image set needed for recognizer inference
+- [ ] Download and verify the pinned IDS resources without changing vocabulary order
+- [ ] Validate text→IDS conversion on the five Chinese reference characters
+- [ ] Report corpus-wide coverage and the ten most common OOV characters, each with one inspectable image/line-label example
+- [ ] Record five zi.tools checks and explain raw/expanded or glyph-variant differences
+- [ ] Inspect exported detector crops: run the Week 3–4 detector and your team crop exporter first. These boxes remain unlabeled; line transcription order is not a safe box-to-character assignment.
 
-**Deliverable:** IDS decomposition utility (validated on a toy example) + recognizer training set.
+**Deliverable:** Validated IDS converter, corpus-wide coverage report with ten OOV examples, zi.tools verification table, and unlabeled recognizer inference crops.
 
 ### Week 6 — Recognition II
 
-**Topic:** Encoder–decoder/attention-based recognizers (BTTR-style); greedy decoding.
+**Topic:** Encoder–decoder/attention-based recognizers (BTTR-style); logits and teacher-forced forward passes.
 **Reading:** Zhao et al., "BTTR," ICDAR (2021).
-**Starter kit (given):** the pretrained LitBTTR checkpoint and its forward pass (crop in, per-step logits out) — training the recognizer itself is out of scope.
-**You implement:** the greedy decoding loop that turns per-step logits into a token sequence (argmax + stopping condition), from scratch.
-**Small experiment:** run your decode loop on 3–4 hand-crafted logits arrays with known expected output tokens before wiring it to the real model.
+**Starter kit (given):** a YAML-configured LitBTTR adapter that returns crop/prefix logits; training the recognizer itself is out of scope.
+**You implement:** inspect logits, token IDs, softmax/top-*k* results, and prefix dependence. The decoder is Week 7 work.
+**Small experiment:** calculate argmax and probabilities for hand-crafted logits before inspecting the checkpoint's Chinese and Nôm crop logits.
 **Lab:** [labs/week-06-recognition-2](labs/week-06-recognition-2/)
 
 **Tasks:**
 
-- [ ] Implement greedy decoding from raw per-step logits
-- [ ] Validate on the synthetic logits fixtures (exact match required)
-- [ ] Run your decode loop on the team's real detected boxes using the given checkpoint
-- [ ] Save raw token sequences for the whole dataset
+- [ ] Inspect hand-crafted, Chinese, and Nôm logits with the configured vocabulary
+- [ ] Explain why independent teacher-forced argmax values are not an inference decoder
+- [ ] Run the forward adapter on one page of the full Week 4 detector handoff
+- [ ] Save a per-box top-token report
 
-**Deliverable:** Greedy-decode implementation (validated on synthetic fixtures) + raw inference output.
+**Deliverable:** Executed logits notebook, Chinese/Nôm inspection notes, and a one-page top-token report.
 
 ### Week 7 — Recognition III
 
-**Topic:** Deduplication for speed; IDS→Unicode composition; midterm prep.
-**Starter kit (given):** none new.
-**You implement:** deduplication of identical token sequences before decoding, and mapping a decoded IDS string back to a composed Unicode character where possible.
-**Small experiment:** test both functions on a handful of hand-picked token sequences (including one repeated sequence and one IDS string with no direct Unicode match) with known expected outputs.
+**Topic:** Autoregressive greedy decoding, deduplication, IDS→Unicode composition, and midterm preparation.
+**Starter kit (given):** next-token logits primitive and fixed decoder fixtures.
+**You implement:** greedy decoding from SOS through EOS/max length, then deduplication and one-to-many IDS→Unicode candidate lookup.
+**Small experiment:** exact-match normal EOS, immediate EOS, repeated-token, and maximum-length decoder fixtures.
 **Lab:** [labs/week-07-recognition-3](labs/week-07-recognition-3/)
 
 **Tasks:**
 
-- [ ] Implement sequence deduplication and IDS→Unicode composition
-- [ ] Validate both on the hand-picked examples
-- [ ] Run the full decode step on the whole dataset to produce predicted text + IDS per box
+- [ ] Implement and exact-match test the greedy decoder
+- [ ] Implement sequence deduplication and IDS→Unicode candidate lookup
+- [ ] Run the full page → detector boxes → recognizer → decoder pipeline on the complete handoff
 - [ ] Assemble a combined detection+recognition demo; draft midterm slides
 
-**Deliverable:** Decoding module (validated on toy examples) + combined demo + midterm slide draft.
+**Deliverable:** Decoder module (validated on fixtures), full per-box recognition output, combined demo, and midterm slide draft.
 
 ### Week 8 — Midterm
 
 **Topic:** Midterm presentations (\~15 min + Q&A per team): detection + recognition results, error analysis, alignment-stage plan.
 **Lab:** [labs/week-08-midterm](labs/week-08-midterm/)
+
+Read [the midterm presentation rules](docs/MIDTERM-PRESENTATION.md), including the required
+team-membership slide and individual contribution statements.
 
 **Tasks:**
 
@@ -329,13 +353,13 @@ Each week has its own folder under [`labs/`](labs/) holding that week's lab tuto
 | Assign by | Reading | Focus |
 | --- | --- | --- |
 | Week 1 | Nguyen et al., "Confidence-Weighted Annotation of Historical Nôm Documents via IDS-Level Sequence Alignment," *Pattern Recognition Letters* (2026) | The paper the whole course builds toward; read in full for the Week 1 journal club |
-| Week 1–2 | Dang et al., "NomNaOCR: The First Dataset for Optical Character Recognition on Han-Nom Script," RIVF (2022) | The dataset every team trains and evaluates on |
+| Week 2 | Dang et al., "NomNaOCR: The First Dataset for Optical Character Recognition on Han-Nom Script," RIVF (2022) | The dataset every team trains and evaluates on |
+| Week 2; re-read Week 9 | Nguyen et al., "Automated Character-Level Annotation for Historical Nom Documents via an Iterative Self-updating Radical-Based Recognizer," ICDAR (2026) | Problem formulation, detector–recognizer pipeline, and iterative pseudo-labeling baseline |
 | Week 3–4 | Khanam & Hussain, "YOLOv11: An Overview of the Key Architectural Enhancements" (2024) | Detector architecture used in `detection.py` |
 | Week 3–4 | Ma et al., "Joint Layout Analysis, Character Detection and Recognition for Historical Document Digitization," ICFHR (2020) | TUAT-Nakagawa detection annotations used to fine-tune the detector |
 | Week 5–7 | Zhao et al., "Handwritten Mathematical Expression Recognition with A Bidirectionally Trained Transformer (BTTR)," ICDAR (2021) | Architecture behind `LitBTTR`, the recognizer in `ocr_inference.py` |
-| Week 5–7 | Zhang, Du & Dai, "Radical analysis network for learning hierarchies of Chinese characters," Pattern Recognition (2020) | Why characters are represented as IDS/radical decompositions instead of atomic classes |
-| Week 9–11 | Nguyen et al., "Automated Character-Level Annotation for Historical Nom Documents via an Iterative Self-updating Radical-Based Recognizer," ICDAR (2026) | The binary-flag baseline this course's alignment work replaces |
-| Week 9–11 | Morioka, "CHISE: Character Processing Based on Character Ontology" (2008) | The IDS decomposition dictionary (`nom-ids/ids_exp.txt`) |
+| Week 5 | Morioka, "CHISE: Character Processing Based on Character Ontology" (2008) | Character ontology and the limits of coded character sets for historical ideographs |
+| Week 5 | Zhang et al., "Radical analysis network for zero-shot learning in printed Chinese character recognition," ICME (2018) | Why shared structural tokens enable recognition beyond atomic character classes |
 | Week 12–13 | Source paper, §3.3–3.4 and §4.2–4.4.3 (re-read) | Confidence-weighted selection/training design and the modified CER metric, to implement directly |
 | Week 14 | Source paper, §4.4.5 and §5 (Discussion) (re-read) | Robustness-to-noise experiment design and the paper's own stated limitations |
 
