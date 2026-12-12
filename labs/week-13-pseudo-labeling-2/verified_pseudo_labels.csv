@@ -1,0 +1,13 @@
+box_id,script_type,predicted_label,verified_label,confidence,correct
+h0,Han,明,明,1.0,true
+n0,Nom,休,休,1.0,true
+h1,Han,林,林,0.9,true
+n1,Nom,字,好,0.8,false
+h2,Han,好,好,0.75,true
+n2,Nom,休,休,0.6,true
+h3,Han,明,林,0.5,false
+n3,Nom,字,字,0.4,true
+h4,Han,林,明,0.25,false
+n4,Nom,好,好,0.2,true
+h5,Han,休,字,0.0,false
+n5,Nom,林,林,0.0,true

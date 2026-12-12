@@ -7,3 +7,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Review app frontend
+annotator/frontend/node_modules/
+annotator/frontend/dist/
+annotator/frontend/*.tsbuildinfo

@@ -58,12 +58,12 @@ The table gives the overview; the per-week details (reading, provided materials,
 | 5 | Recognition I | IDS operators, direct/expanded decompositions, and recognizer token vocabulary | Validate Chinese examples; analyze one Nôm page; verify with zi.tools; export unlabeled detector crops | IDS converter, page coverage report, manual checks, and inference crops | [labs/week-05-recognition-1](labs/week-05-recognition-1/) |
 | 6 | Recognition II | Recognizer logits, token vocabulary, and forward passes | Inspect synthetic, Chinese, Nôm, and real-box logits using the given checkpoint | Executed logits notebook + one-page top-token report | [labs/week-06-recognition-2](labs/week-06-recognition-2/) |
 | 7 | Recognition III | Autoregressive greedy decoding, deduplication, IDS→Unicode composition | Implement the decoder from next-token logits; run the full detector→recognizer pipeline; prepare midterm slides | Decoder tests + full per-box output + combined demo | [labs/week-07-recognition-3](labs/week-07-recognition-3/) |
-| 8 | Midterm | Midterm presentations: detection + recognition results, error analysis, alignment-stage plan | Team presentations (\~15 min + Q&A) | **Midterm presentation (graded)** | [labs/week-08-midterm](labs/week-08-midterm/) |
+| 8 | Midterm | Problem, related work, approach, implemented components, experiments, results, and next steps | Team presentations (15 min + 5 min individual Q&A) | **Midterm presentation (graded)** | [labs/week-08-midterm](labs/week-08-midterm/) |
 | 9 | Alignment I | Box-to-line assignment; formalizing correspondence recovery | Implement center-in-rectangle box-to-line test and grouping/sorting; validate on 2 synthetic pages | Box-to-line assignment module, validated then run on real data | [labs/week-09-alignment-1](labs/week-09-alignment-1/) |
 | 10 | Alignment II | Two-level IDS-level DP alignment — the paper's Algorithm 1 | Implement outer DP + backtracking with inner IDS edit distance; verify against hand-computed toy example | DP alignment implementation verified on a toy example | [labs/week-10-alignment-2](labs/week-10-alignment-2/) |
 | 11 | Alignment III | Confidence score s\_i; binary-flag baseline; running at scale | Add confidence score (Eq. 2); implement binary-flag variant; run both on whole dataset; plot s\_i distribution | Confidence-weighted alignment + binary-flag baseline run on whole dataset | [labs/week-11-alignment-3](labs/week-11-alignment-3/) |
 | 12 | Pseudo-labeling I | Confidence-weighted training loop design | Implement confidence-weighted loss; wire recognize→align→weight→fine-tune loop; run one real iteration | Confidence-weighted fine-tuning loop run for one iteration | [labs/week-12-pseudo-labeling-1](labs/week-12-pseudo-labeling-1/) |
-| 13 | Pseudo-labeling II & Metrics | Modified CER; precision/recall by confidence band | Implement both metrics on toy examples; build human-verified holdout with annotation app; run on holdout | Modified CER + confidence-band P/R, validated then run on holdout | [labs/week-13-pseudo-labeling-2](labs/week-13-pseudo-labeling-2/) |
+| 13 | Pseudo-labeling II & Metrics | Modified CER, pseudo-label precision/recall, holdout design | Variant sets from the IDS reverse map; a modified-CER counterexample; threshold and per-band metrics; stratified holdout sampling | Executed notebook + verified holdout + metric table for both label sets | [labs/week-13-pseudo-labeling-2](labs/week-13-pseudo-labeling-2/) |
 | 14 | Integration | Robustness to detector segmentation noise; per-document-type analysis | Implement box duplicate/drop noise injection; run at 5%/10%; per-document-type table; dry-run final talk | Noise-injection implementation + robustness results + finalized report materials | [labs/week-14-integration](labs/week-14-integration/) |
 | 15 | Final | Final presentations: full pipeline, results vs. baseline, robustness, lessons learned | Team presentations (\~20 min + Q&A/demo) | **Final presentation (graded) + written report + code repository** | [labs/week-15-final](labs/week-15-final/) |
 
@@ -218,16 +218,15 @@ Each week has its own folder under [`labs/`](labs/) holding that week's lab tuto
 
 ### Week 8 — Midterm
 
-**Topic:** Midterm presentations (\~15 min + Q&A per team): detection + recognition results, error analysis, alignment-stage plan.
+**Schedule:** Week 7 lesson on Tuesday morning, 15 December 2026; Week 8 midterm presentation on Wednesday morning, 16 December 2026.
+
+**Format:** 20 minutes per group: a 15-minute team presentation followed by 5 minutes of individual Q&A. Groups present in order from Group 1 to Group 9, with a strict 15-minute presentation cutoff.
+
 **Lab:** [labs/week-08-midterm](labs/week-08-midterm/)
 
-Read [the midterm presentation rules](docs/MIDTERM-PRESENTATION.md), including the required
-team-membership slide and individual contribution statements.
+Cover team workload assignment, problem statement, related work, approach and current progress, implemented components, experimental setup, experimental results, and result analysis, insights, and next steps. Use the [sample presentation](https://docs.google.com/presentation/d/1q2dIVvrnJ1yYlEZc-U6Hw_6NyYvOGTEZ/edit) as a reference.
 
-**Tasks:**
-
-- [ ] Deliver the midterm presentation
-- [ ] Submit slides and current repo state before class
+Read [the midterm presentation rules](docs/MIDTERM-PRESENTATION.md) for the guiding questions and presentation tips. Each member must introduce themselves, their role, and completed tasks at the beginning. Not everyone must deliver the main presentation, but everyone must prepare for individual questions about their contributions and the overall project.
 
 **Deliverable:** Midterm presentation (graded).
 
@@ -300,23 +299,23 @@ team-membership slide and individual contribution statements.
 
 **Deliverable:** Confidence-weighted fine-tuning loop, validated on a toy mini-batch, run for one real iteration.
 
-### Week 13 — Pseudo-labeling II & Metrics
+### Week 13 — Pseudo-Labeling II: Evaluation and Human Verification
 
-**Topic:** Modified CER; precision/recall by confidence band.
-**Reading:** source paper §3.3–3.4, §4.2–4.4.3 (re-read).
-**Starter kit (given):** the annotation review app, given as-is — building a web annotation tool is out of scope.
-**You implement:** the modified CER metric (§3.4: expand each character to its Unicode-variant set before computing edit distance) and the confidence-band precision/recall computation.
-**Small experiment:** hand-compute the modified CER on 2–3 short strings containing at least one known Unicode-variant pair, and hand-verify precision/recall on a 10-item toy confusion table — check both against your implementation before touching the real holdout.
+**Topic:** standard and modified CER, pseudo-label precision/recall/coverage, per-band precision, and holdout design.
+**Reading:** source paper §3.3–3.4 and §4.2–4.4.3.
+**Starter kit (given):** readable metric helpers, variant sets from the IDS reverse map, and the bundled [annotation review app](annotator/README.md).
+**You implement:** a stratified, human-verified holdout and the metric table for your pages.
+**Small experiment:** CER fixtures and a counterexample; a hand-computed threshold row; per-band precision; a stratified sample.
 **Lab:** [labs/week-13-pseudo-labeling-2](labs/week-13-pseudo-labeling-2/)
 
 **Tasks:**
 
-- [ ] Implement modified CER; verify against your hand-computed toy examples
-- [ ] Implement precision/recall by confidence band; verify on the 10-item toy table
-- [ ] Use the annotation app to build a small human-verified holdout for the whole dataset
-- [ ] Compute both metrics on the real holdout; run 1–2 more self-training iterations if time allows
+- [ ] Verify the metric fixtures by hand and explain the modified-CER counterexample
+- [ ] Build and verify a stratified holdout
+- [ ] Report CER, threshold metrics, and per-band precision for both label sets
+- [ ] Run one or two more self-training iterations if time allows
 
-**Deliverable:** Modified CER + confidence-band precision/recall, validated on toy examples, then run against the team's holdout.
+**Deliverable:** Executed notebook, verified holdout with its sampling plan, and the metric table.
 
 ### Week 14 — Integration
 
@@ -365,7 +364,7 @@ team-membership slide and individual contribution statements.
 
 ## Assessment: Two Presentations
 
-- **Midterm presentation (Week 8, \~15 min + Q&A per team):** covers the detection and recognition stages — architecture choices, training metrics (P/R/mAP, per-character accuracy), error analysis, and the team's plan for the alignment stage. Feedback here directly shapes each team's Weeks 9–11 work.
+- **Midterm presentation (Week 8, 15 min + 5 min individual Q&A per group):** covers team workload assignment, problem statement, related work, approach and current progress, implemented components, experimental setup and results, and result analysis, insights, and next steps. See the [midterm presentation rules](docs/MIDTERM-PRESENTATION.md) for the schedule, participation requirements, sample presentation, and tips.
 - **Final presentation (Week 15, \~20 min + Q&A/demo per team):** covers the complete pipeline — the alignment algorithm, confidence-weighted pseudo-labeling results, evaluation against the binary-flag baseline (CER, coverage, precision/recall by confidence band), and robustness findings. Accompanied by a written report and code repository submission.
 
 **Weighting:**

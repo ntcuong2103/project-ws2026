@@ -57,6 +57,15 @@ of creating another copy.
 
 ## Artifact rules
 
+The [Week 13 review app](../annotator/README.md) uses explicit image, original-label,
+and edited-label directories. A lab review workspace may live under
+`$LAB_WORKSPACE/review/week13/`, with `images/`, `original/`, and `edited/`
+subdirectories and separate original/edited pairs for each label set or iteration.
+Preserve `(volume, page, box_id)` identities. Keep the sampling manifest, original
+scores, completion ledger, verified holdout, and metrics outside Git. Review flags
+must not replace original confidence scores in evaluation, and holdout boxes must
+remain excluded from subsequent training.
+
 - Reuse a valid artifact rather than rebuilding it in a week-specific directory.
 - Keep relative page paths when copying matched images and labels.
 - A manifest records how a reusable sample was produced and checksums every image,

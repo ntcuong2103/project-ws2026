@@ -1,0 +1,44 @@
+{
+  "version": "course-2026-week13-v2",
+  "note": "Variant sets must match the IDS reverse map built from nom-ids/ids_exp.txt (Week 5). U+50DA and U+F9BB render as the same glyph.",
+  "variants": {
+    "\u50da": [
+      "\u50da",
+      "\uf9bb"
+    ],
+    "\uf9bb": [
+      "\uf9bb",
+      "\u50da"
+    ]
+  },
+  "examples": [
+    {
+      "name": "exact",
+      "prediction": "\u660e\u6797",
+      "reference": "\u660e\u6797",
+      "standard_cer": 0.0,
+      "modified_cer": 0.0
+    },
+    {
+      "name": "unicode-variant",
+      "prediction": "\u50da",
+      "reference": "\uf9bb",
+      "standard_cer": 1.0,
+      "modified_cer": 0.0
+    },
+    {
+      "name": "genuine-error",
+      "prediction": "\u660e",
+      "reference": "\u6797",
+      "standard_cer": 1.0,
+      "modified_cer": 1.0
+    },
+    {
+      "name": "short-prediction-limitation",
+      "prediction": "\u50da",
+      "reference": "\uf9bb\u50da",
+      "standard_cer": 0.5,
+      "modified_cer": 1.0
+    }
+  ]
+}
