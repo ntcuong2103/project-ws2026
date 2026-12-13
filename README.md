@@ -58,7 +58,7 @@ The table gives the overview; the per-week details (reading, provided materials,
 | 5 | Recognition I | IDS operators, direct/expanded decompositions, and recognizer token vocabulary | Validate Chinese examples; analyze one Nôm page; verify with zi.tools; export unlabeled detector crops | IDS converter, page coverage report, manual checks, and inference crops | [labs/week-05-recognition-1](labs/week-05-recognition-1/) |
 | 6 | Recognition II | Recognizer logits, token vocabulary, and forward passes | Inspect synthetic, Chinese, Nôm, and real-box logits using the given checkpoint | Executed logits notebook + one-page top-token report | [labs/week-06-recognition-2](labs/week-06-recognition-2/) |
 | 7 | Recognition III | Bidirectional greedy decoding (BTTR), deduplication, IDS→Unicode composition | Implement left-to-right, then bidirectional decoding with re-scoring; run the full detector→recognizer pipeline; prepare midterm slides | Decoder tests + full per-box output + combined demo | [labs/week-07-recognition-3](labs/week-07-recognition-3/) |
-| 8 | Midterm | Midterm presentations: detection + recognition results, error analysis, alignment-stage plan | Team presentations (\~15 min + Q&A) | **Midterm presentation (graded)** | [labs/week-08-midterm](labs/week-08-midterm/) |
+| 8 | Midterm | Midterm presentations: detection + recognition results, error analysis, alignment-stage plan | Team presentations (15 min + 5 min Q&A per group) | **Midterm presentation (graded)** | [labs/week-08-midterm](labs/week-08-midterm/) |
 | 9 | Alignment I | Box-to-line assignment; formalizing correspondence recovery | Implement center-in-rectangle box-to-line test and grouping/sorting; validate on 2 synthetic pages | Box-to-line assignment module, validated then run on real data | [labs/week-09-alignment-1](labs/week-09-alignment-1/) |
 | 10 | Alignment II | Two-level IDS-level DP alignment — the paper's Algorithm 1 | Implement outer DP + backtracking with inner IDS edit distance; verify against hand-computed toy example | DP alignment implementation verified on a toy example | [labs/week-10-alignment-2](labs/week-10-alignment-2/) |
 | 11 | Alignment III | Confidence score s\_i; binary-flag baseline; running at scale | Add confidence score (Eq. 2); implement binary-flag variant; run both on whole dataset; plot s\_i distribution | Confidence-weighted alignment + binary-flag baseline run on whole dataset | [labs/week-11-alignment-3](labs/week-11-alignment-3/) |
@@ -223,7 +223,7 @@ Each week has its own folder under [`labs/`](labs/) holding that week's lab tuto
 
 ### Week 8 — Midterm
 
-**Topic:** Midterm presentations (\~15 min + Q&A per team): detection + recognition results, error analysis, alignment-stage plan.
+**Topic:** Midterm presentations (15 min + 5 min individual Q&A per group, Group 1 to Group 9): detection + recognition results, error analysis, alignment-stage plan.
 **Lab:** [labs/week-08-midterm](labs/week-08-midterm/)
 
 Read [the midterm presentation rules](docs/MIDTERM-PRESENTATION.md), including the required
@@ -370,7 +370,7 @@ team-membership slide and individual contribution statements.
 
 ## Assessment: Two Presentations
 
-- **Midterm presentation (Week 8, \~15 min + Q&A per team):** covers the detection and recognition stages — architecture choices, training metrics (P/R/mAP, per-character accuracy), error analysis, and the team's plan for the alignment stage. Feedback here directly shapes each team's Weeks 9–11 work.
+- **Midterm presentation (Week 8, 15 min + 5 min individual Q&A per group):** covers the detection and recognition stages — architecture choices, training metrics (P/R/mAP, per-character accuracy), error analysis, and the team's plan for the alignment stage. Feedback here directly shapes each team's Weeks 9–11 work.
 - **Final presentation (Week 15, \~20 min + Q&A/demo per team):** covers the complete pipeline — the alignment algorithm, confidence-weighted pseudo-labeling results, evaluation against the binary-flag baseline (CER, coverage, precision/recall by confidence band), and robustness findings. Accompanied by a written report and code repository submission.
 
 **Weighting:**

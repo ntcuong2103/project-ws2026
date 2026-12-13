@@ -9,7 +9,8 @@
 
 ## Midterm (Week 8)
 
-A **15-minute** team presentation, followed by questions. Submit your slides and the current
+Each group has **20 minutes**: a **15-minute** team presentation, then **5 minutes** of individual
+Q&A. Groups present in order, from Group 1 to Group 9. Submit your slides and the current
 state of your team repository **before class**.
 
 Cover:
@@ -21,7 +22,7 @@ Cover:
 - your plan for the alignment stage (Weeks 9–11).
 
 Include one **team-membership slide** listing every member's role and contribution in Weeks 1–7.
-Each member presents their own entry. Full rules: [midterm presentation rules](guides/midterm.md).
+Show it at the beginning; each member presents their own entry. Full rules: [midterm presentation rules](guides/midterm.md).
 
 !!! note "Rubric"
     The grading rubric will be published here before the midterm.

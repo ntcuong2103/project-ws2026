@@ -4,7 +4,7 @@
 
 > **Interactive Slurm reminder:** Whenever you use `srun --pty ...`, run `exit` as soon as you finish. This releases the allocation; do not leave an interactive session idle.
 
-**Session:** this week replaces the review + lab format with team presentations (~15 min + Q&A per team).
+**Session:** this week replaces the review + lab format with team presentations (20 min per group: 15 min presentation + 5 min individual Q&A), in order from Group 1 to Group 9.
 
 Read the complete [midterm presentation rules](../../docs/MIDTERM-PRESENTATION.md).
 
