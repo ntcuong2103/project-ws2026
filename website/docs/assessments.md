@@ -2,9 +2,9 @@
 
 | Assessment | When | Weight |
 | --- | --- | --- |
-| Midterm presentation | Week 8 · **Tue 15 Dec 2026** | 20% |
-| Final presentation, written report, code repository | Week 15 | 60% |
-| Code and report | Week 15 | 10% |
+| Midterm presentation | Week 8 · **Wed 16 Dec 2026, 9:00–12:00** | 20% |
+| Final presentation | Week 15 | 60% |
+| Written report and code repository | Week 15 | 10% |
 | Weekly review sessions | Weeks 2–14 | 10% |
 
 ## Midterm (Week 8)
@@ -28,10 +28,12 @@ Each member presents their own entry. Full rules: [midterm presentation rules](g
 
 ## Final (Week 15)
 
-A **20-minute** presentation with questions and a demo, plus a written report and your code
-repository. It covers the complete pipeline: the alignment algorithm, confidence-weighted
+A **20-minute** presentation with questions and a demo (60%). It covers the complete pipeline: the alignment algorithm, confidence-weighted
 pseudo-labeling results, evaluation against the binary-flag baseline (CER, coverage,
 precision/recall by confidence band), and robustness findings.
+
+Submit the **written report** and your **code repository** the same week. They are graded
+together, separately from the presentation (10%).
 
 ## Weekly reviews
 

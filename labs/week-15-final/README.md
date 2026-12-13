@@ -20,7 +20,7 @@
 
 ## Deliverable
 
-Final presentation (graded, 60% of the course grade) + written report + code repository.
+Final presentation (graded, 60% of the course grade) + written report and code repository (graded together, 10%).
 
 ## Materials
 

@@ -110,6 +110,8 @@ def _schedule_plan(rows: list[list[str]], extra: dict) -> str:
     """Render the README schedule as stacked blocks; a 6-column table needs side-scrolling."""
     blocks = []
     for number, phase, topic, work, deliverable, *_ in rows:
+        # The README writes "~" as "\~" for GitHub; Python-Markdown would print the backslash.
+        topic, work, deliverable = (cell.replace("\\~", "~") for cell in (topic, work, deliverable))
         n = int(number)
         title, _blurb = WEEKS[n]
         status, label = _week_status(n, extra)

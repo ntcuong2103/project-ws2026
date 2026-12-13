@@ -6,6 +6,10 @@ hide:
   - toc
 ---
 
+**11 Dec 2026 · Schedule change.** No class on Wed 9 Dec. The Week 7 lab moves to
+**Tue 15 Dec**, and the Week 8 midterm presentations move to **Wed 16 Dec, 9:00–12:00**. See the
+[weekly schedule](weeks/index.md) and the [midterm rules](guides/midterm.md).
+
 **16 Nov 2026 · Week 7 now teaches bidirectional decoding.** The Week 7 lab follows
 Dr. Cuong's reference notebook: decode left-to-right and right-to-left, rescore with the
 opposite direction, keep the better result. Week 6 has new recognizer setup steps
